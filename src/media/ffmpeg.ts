@@ -3,9 +3,34 @@
  * Input files are mounted with WORKERFS so large files are read lazily, not copied into memory.
  */
 import { FFmpeg } from '@ffmpeg/ffmpeg';
-import { toBlobURL } from '@ffmpeg/util';
 
 let instance: Promise<FFmpeg> | null = null;
+
+/**
+ * Fetches a file once (streamed, with progress) and returns a blob: URL.
+ * Not using @ffmpeg/util's toBlobURL: with gzip/br transfer encoding (GitHub Pages) Content-Length is the
+ * compressed size, which that helper treats as an error and then re-reads an already consumed body.
+ */
+async function blobUrlWithProgress(url: string, type: string, onProgress?: (fraction: number) => void): Promise<string> {
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error(`Failed to download ${url}: HTTP ${resp.status}`);
+  const encoded = !!resp.headers.get('content-encoding');
+  const total = encoded ? 0 : Number(resp.headers.get('content-length') ?? 0);
+  const expected = total || 32 * 1024 * 1024; // approximate size of the uncompressed core when unknown
+  const reader = resp.body?.getReader();
+  if (!reader) return URL.createObjectURL(new Blob([await resp.arrayBuffer()], { type }));
+  const chunks: Uint8Array[] = [];
+  let received = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    received += value.length;
+    onProgress?.(Math.min(0.99, received / expected));
+  }
+  onProgress?.(1);
+  return URL.createObjectURL(new Blob(chunks as unknown as ConstructorParameters<typeof Blob>[0], { type }));
+}
 let busy = false;
 
 export type LoadProgress = (fraction: number, label: string) => void;
@@ -20,10 +45,10 @@ export async function getFFmpeg(onLoad?: LoadProgress): Promise<FFmpeg> {
       const base = `${import.meta.env.BASE_URL}ffmpeg/`;
       const ff = new FFmpeg();
       onLoad?.(0.05, 'Downloading FFmpeg core (≈32 MB, cached after first use)');
-      const coreURL = await toBlobURL(`${base}ffmpeg-core.js`, 'text/javascript');
-      const wasmURL = await toBlobURL(`${base}ffmpeg-core.wasm`, 'application/wasm', true, (e: { received: number; total: number }) => {
-        if (e.total > 0) onLoad?.(0.05 + 0.85 * (e.received / e.total), 'Downloading FFmpeg core');
-      });
+      const coreURL = await blobUrlWithProgress(`${base}ffmpeg-core.js`, 'text/javascript');
+      const wasmURL = await blobUrlWithProgress(`${base}ffmpeg-core.wasm`, 'application/wasm', (f) =>
+        onLoad?.(0.05 + 0.85 * f, 'Downloading FFmpeg core'),
+      );
       onLoad?.(0.92, 'Starting FFmpeg');
       await ff.load({ coreURL, wasmURL });
       onLoad?.(1, 'FFmpeg ready');
