@@ -1,0 +1,547 @@
+{
+  "generatedAt": "2026-12-06T15:47:50.358Z",
+  "settings": {
+    "mode": "combined",
+    "maxVideoSamples": 1500,
+    "analysisSize": 128,
+    "minLoopSeconds": 1,
+    "maxLoopSeconds": 0,
+    "sensitivity": 0.5,
+    "maxCandidates": 8
+  },
+  "totals": {
+    "tp": 21,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "video": {
+    "matched": 10,
+    "meanPeriodErrorMs": 0,
+    "maxPeriodErrorMs": 0,
+    "meanStartErrorMs": 0,
+    "maxStartErrorMs": 0,
+    "meanEndErrorMs": 0
+  },
+  "audio": {
+    "matched": 10,
+    "meanPeriodErrorMs": 0.000047870686836759546,
+    "maxPeriodErrorMs": 0.00015698638833328005,
+    "meanStartErrorMs": 0.1995464852607487,
+    "maxStartErrorMs": 1.1791383219952323,
+    "meanEndErrorMs": 0.19954648526061547
+  },
+  "combined": {
+    "matched": 1,
+    "meanPeriodErrorMs": 0,
+    "maxPeriodErrorMs": 0,
+    "meanStartErrorMs": 0,
+    "maxStartErrorMs": 0,
+    "meanEndErrorMs": 0
+  },
+  "fixtures": [
+    {
+      "file": "flame_loop.mp4",
+      "category": "fire / flame motion",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ms": 1723,
+      "matches": [
+        {
+          "truth": {
+            "stream": "video",
+            "kind": "periodic",
+            "period": 4,
+            "start": 0,
+            "repetitions": 3
+          },
+          "found": true,
+          "periodErrorMs": 0,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 3
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "rain_loop.mp4",
+      "category": "rain / water motion",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ms": 1923,
+      "matches": [
+        {
+          "truth": {
+            "stream": "video",
+            "kind": "periodic",
+            "period": 3.2,
+            "start": 0,
+            "repetitions": 4
+          },
+          "found": true,
+          "periodErrorMs": 0,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 4
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "waves_offset_loop.mp4",
+      "category": "ocean waves",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ms": 1498,
+      "matches": [
+        {
+          "truth": {
+            "stream": "video",
+            "kind": "periodic",
+            "period": 5,
+            "start": 2,
+            "repetitions": 2
+          },
+          "found": true,
+          "periodErrorMs": 0,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 2
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "multi_loops.mp4",
+      "category": "multiple loops, different durations",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "ms": 1959,
+      "matches": [
+        {
+          "truth": {
+            "stream": "video",
+            "kind": "periodic",
+            "period": 2.4,
+            "start": 0,
+            "repetitions": 3
+          },
+          "found": true,
+          "periodErrorMs": 0,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 3
+        },
+        {
+          "truth": {
+            "stream": "video",
+            "kind": "periodic",
+            "period": 3.6,
+            "start": 7.2,
+            "repetitions": 2
+          },
+          "found": true,
+          "periodErrorMs": 0,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 2
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "repeated_segment.mp4",
+      "category": "repeated sequence (non-contiguous)",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ms": 1611,
+      "matches": [
+        {
+          "truth": {
+            "stream": "video",
+            "kind": "repeated-segment",
+            "period": 6.6,
+            "start": 3,
+            "duration": 2.6,
+            "repetitions": 2
+          },
+          "found": true,
+          "periodErrorMs": 0,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 2
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "near_identical_loop.mp4",
+      "category": "near-identical repetitions",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ms": 972,
+      "matches": [
+        {
+          "truth": {
+            "stream": "video",
+            "kind": "periodic",
+            "period": 3,
+            "start": 0,
+            "repetitions": 3
+          },
+          "found": true,
+          "periodErrorMs": 0,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 3
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "no_loop_flame.mp4",
+      "category": "negative: continuous flame-like motion",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "ms": 1187,
+      "matches": [],
+      "falsePositives": []
+    },
+    {
+      "file": "static_scene.mp4",
+      "category": "negative: static scene with sensor noise",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "ms": 522,
+      "matches": [],
+      "falsePositives": []
+    },
+    {
+      "file": "rain_loop.webm",
+      "category": "WebM/VP9 container",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ms": 1119,
+      "matches": [
+        {
+          "truth": {
+            "stream": "video",
+            "kind": "periodic",
+            "period": 2.8,
+            "start": 0,
+            "repetitions": 3
+          },
+          "found": true,
+          "periodErrorMs": 0,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 3
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "audio_rain_loop.m4a",
+      "category": "rain ambience (pink noise)",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ms": 316,
+      "matches": [
+        {
+          "truth": {
+            "stream": "audio",
+            "kind": "periodic",
+            "period": 3.3,
+            "start": 0,
+            "repetitions": 4
+          },
+          "found": true,
+          "periodErrorMs": 0.000028447866728953386,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 3.9999862916112594
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "audio_fire_crackle_loop.mp3",
+      "category": "fire crackling",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ms": 253,
+      "matches": [
+        {
+          "truth": {
+            "stream": "audio",
+            "kind": "periodic",
+            "period": 2,
+            "start": 0,
+            "repetitions": 5
+          },
+          "found": true,
+          "periodErrorMs": 0.00001140378946828946,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 4.999977295753694
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "audio_ocean_loop.m4a",
+      "category": "ocean waves",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ms": 399,
+      "matches": [
+        {
+          "truth": {
+            "stream": "audio",
+            "kind": "periodic",
+            "period": 6.5,
+            "start": 1.5,
+            "repetitions": 3
+          },
+          "found": true,
+          "periodErrorMs": 0.00005021500193436168,
+          "startErrorMs": 0.8163265306122547,
+          "endErrorMs": 0.8163265306118106,
+          "repetitionsDetected": 3.000118634724254
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "audio_wind_loop.wav",
+      "category": "wind",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ms": 381,
+      "matches": [
+        {
+          "truth": {
+            "stream": "audio",
+            "kind": "periodic",
+            "period": 4.4,
+            "start": 0,
+            "repetitions": 3
+          },
+          "found": true,
+          "periodErrorMs": 1.545075178910338e-8,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 2.9999896928573704
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "audio_volume_variation.m4a",
+      "category": "repeated audio with volume differences",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ms": 309,
+      "matches": [
+        {
+          "truth": {
+            "stream": "audio",
+            "kind": "periodic",
+            "period": 3,
+            "start": 0,
+            "repetitions": 3
+          },
+          "found": true,
+          "periodErrorMs": 0.00015698638833328005,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 2.9999847258564367
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "audio_multi_loops.m4a",
+      "category": "multiple audio loops",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "ms": 466,
+      "matches": [
+        {
+          "truth": {
+            "stream": "audio",
+            "kind": "periodic",
+            "period": 2,
+            "start": 0,
+            "repetitions": 3
+          },
+          "found": true,
+          "periodErrorMs": 0.00006627873627707004,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 2.998389923310989
+        },
+        {
+          "truth": {
+            "stream": "audio",
+            "kind": "periodic",
+            "period": 3.1,
+            "start": 6,
+            "repetitions": 3
+          },
+          "found": true,
+          "periodErrorMs": 0.00008851690003197632,
+          "startErrorMs": 1.1791383219952323,
+          "endErrorMs": 1.179138321994344,
+          "repetitionsDetected": 3.0003658233648887
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "audio_no_loop.m4a",
+      "category": "negative: continuous rain-like noise",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "ms": 192,
+      "matches": [],
+      "falsePositives": []
+    },
+    {
+      "file": "av_synced_loop.mp4",
+      "category": "audio/video synchronization",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "ms": 1591,
+      "matches": [
+        {
+          "truth": {
+            "stream": "video",
+            "kind": "periodic",
+            "period": 4,
+            "start": 0,
+            "repetitions": 3
+          },
+          "found": true,
+          "periodErrorMs": 0,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 3
+        },
+        {
+          "truth": {
+            "stream": "audio",
+            "kind": "periodic",
+            "period": 4,
+            "start": 0,
+            "repetitions": 3
+          },
+          "found": true,
+          "periodErrorMs": 0.000006526006401941231,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 2.9999886572370333
+        },
+        {
+          "truth": {
+            "stream": "combined",
+            "kind": "periodic",
+            "period": 4,
+            "start": 0,
+            "repetitions": 3
+          },
+          "found": true,
+          "periodErrorMs": 0,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 3
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "av_audio_only_loop.mp4",
+      "category": "audio loop without visual repetition",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ms": 1350,
+      "matches": [
+        {
+          "truth": {
+            "stream": "audio",
+            "kind": "periodic",
+            "period": 2.7,
+            "start": 0,
+            "repetitions": 4
+          },
+          "found": true,
+          "periodErrorMs": 0.000031807416256413035,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 3.999983250279707
+        }
+      ],
+      "falsePositives": []
+    },
+    {
+      "file": "long_30fps_av.mp4",
+      "category": "long file (30 fps, coarse sampling), independent A/V loops",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "ms": 14634,
+      "matches": [
+        {
+          "truth": {
+            "stream": "video",
+            "kind": "periodic",
+            "period": 7.4,
+            "start": 3.3,
+            "repetitions": 15
+          },
+          "found": true,
+          "periodErrorMs": 0,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 15
+        },
+        {
+          "truth": {
+            "stream": "audio",
+            "kind": "periodic",
+            "period": 5.1,
+            "start": 0,
+            "repetitions": 22.411764705882355
+          },
+          "found": true,
+          "periodErrorMs": 0.00003850931218352116,
+          "startErrorMs": 0,
+          "endErrorMs": 0,
+          "repetitionsDetected": 22.409523640312962
+        }
+      ],
+      "falsePositives": []
+    }
+  ]
+}
